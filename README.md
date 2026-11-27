@@ -44,10 +44,12 @@ The file is maintained by [DIY Splits](https://diysplits.com), a reference site 
 
 ## Example
 
+Download `diy-mini-splits.csv` from this repository, then:
+
 ```python
 import pandas as pd
 
-df = pd.read_csv("https://diysplits.com/data/diy-mini-splits.csv")
+df = pd.read_csv("diy-mini-splits.csv")
 
 # 12,000 BTU/h pairings, by heating output kept at 5°F
 size = df[df["btuClass"] == 12000].copy()
