@@ -1,8 +1,8 @@
 # DIY mini split heat pumps: certified ENERGY STAR figures
 
-Certified performance figures for mini split heat pumps from MRCOOL, Della, Pioneer and Senville, as one CSV file. Each row is one certified pairing of an outdoor unit with an indoor unit. Every figure comes from the ENERGY STAR Certified Heat Pumps list published by the US Environmental Protection Agency (EPA).
+Certified performance figures for mini and multi split heat pumps from MRCOOL, Della, Pioneer and Senville, as one CSV file. Each row is one certified listing: an outdoor unit and, in most rows, the indoor unit it was certified with. Every figure comes from the ENERGY STAR Certified Heat Pumps list published by the US Environmental Protection Agency (EPA).
 
-- File: [`diy-mini-splits.csv`](diy-mini-splits.csv), UTF-8, comma-separated, with a header row
+- File: [`diy-mini-splits.csv`](diy-mini-splits.csv), UTF-8, comma-separated, with a header row and CRLF line endings
 - Last synced with the published file: 2026-11-27 (279 rows)
 - Published at: https://diysplits.com/data
 - What each check of the source found: https://diysplits.com/changes
@@ -13,13 +13,13 @@ The file is maintained by [DIY Splits](https://diysplits.com), a reference site 
 
 | Column | Meaning |
 |---|---|
-| `id` | This project's key for the pairing: brand, outdoor model and indoor model. |
+| `id` | Added by this project: a key for the row, made from the brand, the outdoor model and the indoor model. |
 | `brand` | MRCOOL, Della, Pioneer or Senville. |
-| `series` | The series name the source gives for the pairing, with variants of one name merged. |
+| `series` | The series name the source gives, with the word "Series" removed and a known misspelling or difference in capitals corrected. |
 | `outdoorModel` | Model number of the outdoor unit. |
 | `indoorModel` | Model number of the indoor unit it was certified with. Empty when the source names none. |
 | `btu` | Rated cooling capacity, in BTU/h. |
-| `btuClass` | Added by this project: the standard size the pairing is grouped under (9000, 12000, 18000, 24000, 30000 or 36000) when its rated cooling capacity is within 1,500 BTU/h of that size. Empty for other capacities. |
+| `btuClass` | Added by this project: the nearest standard size (9000, 12000, 18000, 24000, 30000 or 36000) when the rated cooling capacity is within 1,500 BTU/h of it. Empty for other capacities. |
 | `seer2` | Seasonal cooling efficiency (SEER2), in Btu of cooling per watt-hour. |
 | `eer2` | Cooling efficiency rating (EER2), in Btu per watt-hour. |
 | `hspf2` | Seasonal heating efficiency (HSPF2), in Btu of heat per watt-hour. |
@@ -27,20 +27,20 @@ The file is maintained by [DIY Splits](https://diysplits.com), a reference site 
 | `heat17` | Certified heating output at 17°F, in BTU/h. |
 | `heat5` | Certified heating output at 5°F, in BTU/h. |
 | `cop5` | Coefficient of performance at 5°F: heat delivered per unit of electricity used. |
-| `coldClimate` | `true` when ENERGY STAR lists the pairing as meeting its cold climate criteria. |
+| `coldClimate` | `true` when ENERGY STAR lists the pairing as meeting its cold climate criteria; `false` otherwise, including when the source gives no value. |
 | `refrigerant` | The refrigerant the system uses. |
 | `certified` | The date ENERGY STAR certified the pairing. |
 | `ahri` | AHRI reference number. |
 | `pdId` | ENERGY STAR product ID. |
-| `checked` | The day the row was last checked against the source. |
-| `changed` | The day the row's figures last changed in this copy. A row that has not changed since 2026-11-23, when the column was added, carries that date. |
+| `checked` | Added by this project: the day the row was last checked against the source. |
+| `changed` | Added by this project: the day the row's figures last changed in this copy. A row that has not changed since recording began, on 2026-11-23, carries that date. |
 
 ## What is in the file and what is not
 
 - Only the four brands above, and only the product type the source calls "HP - Mini or Multi Split".
 - A missing figure is an empty field. It is never written as zero.
-- The source lists some pairings more than once. The file keeps one record for each: the most recently certified, and of records certified on the same day, the one with the lower ENERGY STAR product ID.
-- Nothing here was measured or tested by this project. `btuClass` is the only column the source does not hold.
+- The source lists some pairings more than once, sometimes with the outdoor and indoor model numbers swapped. The file keeps one record for each: the most recently certified. Of records certified on the same day, it keeps the lower ENERGY STAR product ID where the model numbers are the same, and the higher where the outdoor and indoor model numbers are swapped.
+- Nothing here was measured or tested by this project. Four columns are not in the source: `id`, `btuClass`, `checked` and `changed`.
 
 ## Example
 
