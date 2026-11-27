@@ -1,0 +1,35 @@
+name: Weekly check
+
+on:
+  schedule:
+    - cron: "30 6 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the published file
+        run: curl --fail --silent --show-error --location --max-time 60 -o new.csv https://diysplits.com/data/diy-mini-splits.csv
+
+      - name: Refuse a file that is not the data
+        run: |
+          head -1 new.csv | grep -q '^id,brand,series,outdoorModel,indoorModel,'
+          test "$(wc -l < new.csv)" -ge 200
+
+      - name: Record the check
+        run: |
+          mv new.csv diy-mini-splits.csv
+          today="$(date -u +%F)"
+          rows="$(($(wc -l < diy-mini-splits.csv) - 1))"
+          sed -i -E "s/^- Last synced with the published file: .*/- Last synced with the published file: ${today} (${rows} rows)/" README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add diy-mini-splits.csv README.md
+          git diff --cached --quiet || git commit -m "Check of ${today}: ${rows} rows"
+          git push
