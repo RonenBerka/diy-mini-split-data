@@ -3,7 +3,7 @@
 Certified performance figures for mini and multi split heat pumps from the makers listed at https://diysplits.com/brands, as one CSV file. Each row is one certified listing: an outdoor unit and, in most rows, the indoor unit it was certified with. Every figure comes from the ENERGY STAR Certified Heat Pumps list published by the US Environmental Protection Agency (EPA).
 
 - File: [`diy-mini-splits.csv`](diy-mini-splits.csv), UTF-8, comma-separated, with a header row and CRLF line endings
-- Last synced with the published file: 2026-12-01 (279 rows)
+- Last synced with the published file: 2026-12-01 (644 rows)
 - Published at: https://diysplits.com/data
 - What each check of the source found: https://diysplits.com/changes
 
